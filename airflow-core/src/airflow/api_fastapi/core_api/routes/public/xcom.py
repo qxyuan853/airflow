@@ -127,7 +127,7 @@ def get_xcom_entry(
         try:
             item.value = stringify_xcom(parsed_value)
         except StringifyNotSupportedError:
-            item.value = XComModel.deserialize_value(result)
+            item.value = result.value
     else:
         # For native format, return the raw serialized value from the database
         # This preserves the JSON string format that the API expects
